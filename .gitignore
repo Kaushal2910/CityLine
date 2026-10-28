@@ -1,0 +1,22 @@
+# build output
+backend/target/
+frontend/dist/
+frontend/node_modules/
+
+# runtime state
+.run/
+data/
+*.log
+
+# local toolchain (bundled JDK/Maven, not part of the source)
+.tools/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# secrets
+.env
+.env.*

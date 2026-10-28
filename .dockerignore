@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/target
+**/.run
+**/.qa
+**/.tools
+**/data
+**/.git
+**/*.log
+**/.DS_Store
+cityline-bus-pass-system*.zip

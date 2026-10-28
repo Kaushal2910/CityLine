@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f5f1e8;
+  --color-paper-2: #fbf8f2;
+  --color-paper-3: #eee7d9;
+  --color-ink: #16150f;
+  --color-ink-2: #37342a;
+  --color-muted: #7b7565;
+  --color-line: #ded5c4;
+  --color-line-2: #ebe4d5;
+
+  --color-forest: #16352b;
+  --color-forest-2: #1f4636;
+  --color-forest-3: #2f5c49;
+  --color-brass: #a98537;
+  --color-brass-2: #c3a05a;
+  --color-brass-3: #e7d8b3;
+  --color-clay: #97432f;
+  --color-clay-2: #b25a43;
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+
+  --shadow-soft: 0 1px 2px rgba(22, 21, 15, 0.04), 0 10px 30px -18px rgba(22, 21, 15, 0.35);
+  --shadow-lifted: 0 2px 4px rgba(22, 21, 15, 0.05), 0 22px 50px -24px rgba(22, 21, 15, 0.45);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  ::selection {
+    background: var(--color-brass-3);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 480;
+    letter-spacing: -0.022em;
+    font-variation-settings: 'SOFT' 0, 'WONK' 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .u-label {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .u-code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .u-rule {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .u-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .u-perforation {
+    background-image: radial-gradient(circle at 6px 50%, transparent 5px, var(--color-paper) 5px);
+    background-size: 12px 12px;
+    background-repeat: repeat-y;
+  }
+
+  .u-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .u-clip-ticket {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 26px) 0,
+      100% 26px,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .u-fade-edges {
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+
+  .u-scroll-hidden {
+    scrollbar-width: none;
+  }
+
+  .u-scroll-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes shimmer-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .print-pass {
+    box-shadow: none !important;
+    border-color: #ddd !important;
+    break-inside: avoid;
+  }
+}

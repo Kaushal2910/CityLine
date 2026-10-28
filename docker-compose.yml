@@ -1,0 +1,28 @@
+# MySQL for the CityLine pass office.
+#   docker compose up -d
+#   MYSQL_PASSWORD=cityline ./start.sh mysql
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: cityline-mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: cityline_passes
+      MYSQL_USER: cityline
+      MYSQL_PASSWORD: cityline
+      MYSQL_ROOT_PASSWORD: root
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - cityline-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pcityline"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  cityline-mysql-data:
