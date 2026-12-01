@@ -35,9 +35,9 @@ if (-not $java -and -not $env:JAVA_HOME) { Fail "JDK 21 not found. Install it, o
 $npm = Get-Command npm -ErrorAction SilentlyContinue
 if (-not $npm) { Fail "Node.js not found. Install Node 20+ (includes npm)." }
 
-Write-Host "java : $((& java -version 2>&1 | Select-Object -First 1))"
+Write-Host "java : JDK detected"
 Write-Host "maven: $mvnExe"
-Write-Host "npm  : $((& npm --version))"
+Write-Host "npm  : $(& npm --version)"
 
 # --- dependencies ------------------------------------------------------------
 if (-not (Test-Path (Join-Path $PSScriptRoot "frontend\node_modules"))) {
